@@ -3,7 +3,6 @@ on:
   push:
     paths:
       - "LIAN-APK-GitHub-Pack.zip"
-      - ".github/workflows/build-apk.yml"
   workflow_dispatch:
 jobs:
   build:
