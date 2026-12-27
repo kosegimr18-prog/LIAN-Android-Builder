@@ -39,10 +39,11 @@ jobs:
           if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.9; fi
       - name: Prepare signing key
         run: |
-          keytool -genkeypair -v -keystore release.keystore -alias lian -storepass lian1234 -keypass lian1234 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LIAN App,O=LIAN,C=IQ" -storetype PKCS12
+          mkdir -p app
+          keytool -genkeypair -v -keystore app/release.keystore -alias lian -storepass lian1234 -keypass lian1234 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LIAN App,O=LIAN,C=IQ" -storetype PKCS12
       - name: Build release APK
         env:
-          KEYSTORE_PATH: release.keystore
+          KEYSTORE_PATH: app/release.keystore
           KEYSTORE_PASSWORD: lian1234
           KEY_ALIAS: lian
           KEY_PASSWORD: lian1234
