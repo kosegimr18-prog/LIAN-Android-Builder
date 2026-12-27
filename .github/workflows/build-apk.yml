@@ -43,7 +43,7 @@ jobs:
           keytool -genkeypair -v -keystore app/release.keystore -alias lian -storepass lian1234 -keypass lian1234 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LIAN App,O=LIAN,C=IQ" -storetype PKCS12
       - name: Build release APK
         env:
-          KEYSTORE_PATH: app/release.keystore
+          KEYSTORE_PATH: release.keystore
           KEYSTORE_PASSWORD: lian1234
           KEY_ALIAS: lian
           KEY_PASSWORD: lian1234
